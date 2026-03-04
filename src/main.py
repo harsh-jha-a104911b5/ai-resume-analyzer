@@ -1,8 +1,13 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.responses import RedirectResponse
 from src.services.resume_parser import extract_text_from_pdf
 from src.services.ai_analyzer import analyze_resume_text
 
 app = FastAPI(title="AI Resume Analyzer")
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 @app.post("/analyze")
 async def analyze_resume(file: UploadFile = File(...)):
